@@ -1,11 +1,11 @@
 name: Release
 
 # Publish a GitHub release (tag e.g. v1.0.0) -> builds the jar and uploads it
-# to the GitHub release, Modrinth and CurseForge.
+# to the GitHub release and CurseForge.
 # Setup (repo Settings -> Secrets and variables -> Actions):
-#   variables: MODRINTH_ID, CURSEFORGE_ID   (project IDs, once the projects exist)
-#   secrets:   MODRINTH_TOKEN, CURSEFORGE_TOKEN
-# A platform is skipped while its ID/token is not set.
+#   variable: CURSEFORGE_ID   (project ID, once the project exists)
+#   secret:   CURSEFORGE_TOKEN
+# CurseForge is skipped while its ID/token is not set.
 
 on:
   release:
@@ -33,8 +33,6 @@ jobs:
       - name: Publish
         uses: Kir-Antipov/mc-publish@v3.3
         with:
-          modrinth-id: ${{ vars.MODRINTH_ID }}
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
