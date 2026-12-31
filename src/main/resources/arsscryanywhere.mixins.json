@@ -2,7 +2,7 @@
   "required": true,
   "package": "io.github.agwstin.arsscryanywhere.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ScryCasterDataMixin"],
+  "mixins": ["MethodTouchMixin", "ScryCasterDataMixin"],
   "injectors": {
     "defaultRequire": 1
   },
